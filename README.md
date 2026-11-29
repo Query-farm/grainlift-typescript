@@ -342,7 +342,7 @@ for the relationship between these tests and the older Python/Rust suites.
 Production load/soak validation remains separate work.
 
 `npm run check` uses strict TypeScript (including unchecked-index checking) and
-Biome. The source tsconfig maps VGI 0.25.4's private Arrow declaration alias to
+Biome. The source tsconfig maps VGI-RPC's private Arrow declaration alias to
 its published declarations, avoiding accidental typechecking of upstream source.
 Our public declarations do not expose that alias or VGI types; consumers need no
 tsconfig workaround. The separate example is compiled as a strict consumer.

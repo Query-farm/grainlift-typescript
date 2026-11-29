@@ -36,6 +36,18 @@ and 64-cycle bounded session churn. All 40 passed locally on 2026-09-28 with
 strict TypeScript and Biome. The EC2 transport counts above are the earlier
 recorded run; they do not include this newly added SDK coverage.
 
+The SDK moved to `@query-farm/vgi-rpc` 0.30.3 (VGI-RPC protocol 3.4: protocol
+version negotiation and upload URLs v2) in 0.4.0. HTTP responses advertise
+`VGI-Protocol-Versions: org.queryfarm.Grainlift.v1=0.5-0.5`, and an S3 bucket
+answers `__upload_url__` v2 requests (`VGI-Upload-URL-Support: 2`); the retired
+v1 count request is refused, so clients must speak protocol 3.4 too. On
+2026-11-29, on the EC2 host (Node.js 22.23.5, Linux aarch64), all 67 SDK tests
+passed, and the shared conformance suite passed against the example worker with
+a native driver built on vgi-rpc-rust 0.33.1: HTTP 69 (including the object
+storage cases), HTTPS 63, TCP 54 and mTLS 69, with inapplicable tests
+deselected. The storage fixture's capability check was relaxed locally to
+accept the v2 advertisement.
+
 This evidence establishes interoperability and tested lifecycle/security
 behavior. It is not long-running load/soak evidence, real-backend certification,
 Windows Iroh support, or evidence that hosted CI has run. Consult

@@ -205,6 +205,8 @@ export class ExternalStorageConfig {
         uploadUrl: await this.presign("PUT", key, now),
         downloadUrl: await this.presign("GET", key, now),
         expiresAt: new Date(now.getTime() + this.urlTtlSeconds * 1000),
+        // VGI-RPC protocol 3.4 seals the object key into the argument reference.
+        objectId: key,
       };
     };
     return {
